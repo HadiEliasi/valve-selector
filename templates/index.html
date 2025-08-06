@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Valve Selector</title>
+</head>
+<body>
+    <h2>Valve Selector</h2>
+    <label>Flow rate (m³/hr): <input type="number" id="q"></label><br>
+    <label>Pressure drop (kPa): <input type="number" id="dp"></label><br>
+    <button onclick="send()">Select</button>
+    <p id="result"></p>
+
+    <script>
+        function send() {
+            const q = document.getElementById('q').value;
+            const dp = document.getElementById('dp').value;
+
+            fetch('/select', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ q: q, dp: dp })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerText = "Selected Valve: " + data.result;
+            })
+            .catch(error => {
+                document.getElementById('result').innerText = "Error: " + error;
+            });
+        }
+    </script>
+</body>
+</html>
